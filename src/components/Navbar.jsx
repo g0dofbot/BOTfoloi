@@ -37,7 +37,7 @@ export default function Navbar() {
         {"< AV />"}
       </div>
       
-      <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+      <div className="nav-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
         <a href="#work" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Work</a>
         <a href="#experience" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Experience</a>
         <a href="#education" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Education</a>
@@ -49,6 +49,11 @@ export default function Navbar() {
         <a href="mailto:abhinavvashishtha6119@gmail.com" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><Mail size={18} /></a>
         <a href="tel:8791041585" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><Phone size={18} /></a>
       </div>
+      <style>{`
+        @media (max-width: 768px) {
+          .nav-links { display: none !important; }
+        }
+      `}</style>
     </nav>
   );
 }

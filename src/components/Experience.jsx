@@ -22,8 +22,8 @@ const leadership = [
 
 export default function Experience() {
   return (
-    <section className="section-container" style={{ padding: '8rem 2rem', position: 'relative', zIndex: 10 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' }}>
+    <section className="section-container exp-section" style={{ padding: '8rem 2rem', position: 'relative', zIndex: 10 }}>
+      <div className="exp-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem' }}>
         
         <div>
           <h2 style={{ fontSize: '2rem', marginBottom: '2rem', color: 'var(--color-text-primary)' }}>Experience</h2>
@@ -51,6 +51,11 @@ export default function Experience() {
         </div>
 
       </div>
+      <style>{`
+        @media (max-width: 768px) {
+          .exp-section { padding: 4rem 1rem !important; }
+        }
+      `}</style>
     </section>
   );
 }

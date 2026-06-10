@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 
-export default function Hero() {
+export default function Hero({ setIsBotOpen }) {
   const containerRef = useRef(null);
   const badge1Ref = useRef(null);
   const badge2Ref = useRef(null);
@@ -49,7 +49,13 @@ export default function Hero() {
             Abhinav <span className="text-accent glow-text" style={{ fontStyle: 'italic' }}>Vashishtha</span>
           </h1>
           <p style={{ fontSize: 'clamp(1.125rem, 2vw, 1.5rem)', color: 'var(--color-text-secondary)', marginBottom: '2rem', maxWidth: '600px' }}>
-            A Full-Stack Web & AI Engineer known as "<span className="text-accent font-mono">bot</span>" among peers. Balancing rigorous technical architecture with a conversational, deep-thinking approach.
+            A Full-Stack Web & AI Engineer known as "<span 
+              className="text-accent font-mono" 
+              style={{ cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '4px', position: 'relative', zIndex: 50 }}
+              onClick={() => setIsBotOpen(true)}
+              onMouseEnter={(e) => e.target.style.textShadow = '0 0 10px var(--color-accent)'}
+              onMouseLeave={(e) => e.target.style.textShadow = 'none'}
+            >bot</span>" among peers. Balancing rigorous technical architecture with a conversational, deep-thinking approach.
           </p>
         </div>
       </div>
@@ -57,7 +63,7 @@ export default function Hero() {
       {/* Reactive Badges */}
       <div 
         ref={badge1Ref}
-        className="glass-panel font-mono"
+        className="glass-panel font-mono reactive-badge"
         style={{
           position: 'absolute',
           top: '20%',
@@ -80,7 +86,7 @@ export default function Hero() {
 
       <div 
         ref={badge2Ref}
-        className="glass-panel font-mono"
+        className="glass-panel font-mono reactive-badge"
         style={{
           position: 'absolute',
           bottom: '25%',
@@ -103,7 +109,7 @@ export default function Hero() {
 
       <div 
         ref={badge3Ref}
-        className="glass-panel font-mono"
+        className="glass-panel font-mono reactive-badge"
         style={{
           position: 'absolute',
           bottom: '15%',
@@ -126,7 +132,7 @@ export default function Hero() {
 
       <div 
         ref={badge4Ref}
-        className="glass-panel font-mono"
+        className="glass-panel font-mono reactive-badge"
         style={{
           position: 'absolute',
           top: '12%',
@@ -146,6 +152,11 @@ export default function Hero() {
         <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px #F59E0B' }} />
         Certified LLM Security Professional
       </div>
+      <style>{`
+        @media (max-width: 768px) {
+          .reactive-badge { display: none !important; }
+        }
+      `}</style>
     </section>
   );
 }

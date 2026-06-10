@@ -10,6 +10,7 @@ import './styles/MangaLayout.css';
 
 function App() {
   const [isManga, setIsManga] = useState(true);
+  const [isBotOpen, setIsBotOpen] = useState(false);
 
   useEffect(() => {
     if (isManga) {
@@ -22,11 +23,11 @@ function App() {
   return (
     <>
       <Navbar />
-      <Hero />
+      <Hero setIsBotOpen={setIsBotOpen} />
       <CaseStudies isManga={isManga} />
       <Experience />
       <Education />
-      <BotAnchor />
+      <BotAnchor isOpen={isBotOpen} setIsOpen={setIsBotOpen} />
       <MangaToggle isManga={isManga} setIsManga={setIsManga} />
     </>
   );

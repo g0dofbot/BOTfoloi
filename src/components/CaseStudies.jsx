@@ -234,6 +234,14 @@ export default function CaseStudies({ isManga }) {
           opacity: 1;
           transition: 0s;
         }
+        @media (max-width: 768px) {
+          .case-studies-section { height: auto !important; display: block !important; padding: 4rem 1rem !important; }
+          .case-studies-section .section-container { height: auto !important; }
+          .case-studies-section h2 { position: relative !important; left: 0 !important; margin-bottom: 2rem !important; }
+          .cards-wrapper { height: auto !important; display: flex !important; flex-direction: column !important; gap: 2rem !important; margin-top: 2rem !important; }
+          .case-card { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; height: auto !important; padding: 1.5rem !important; transform: none !important; opacity: 1 !important; }
+          .case-card h3 { font-size: 1.75rem !important; }
+        }
       `}</style>
     </section>
   );

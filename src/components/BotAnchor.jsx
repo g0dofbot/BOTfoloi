@@ -2,15 +2,41 @@ import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, X, Send } from 'lucide-react';
 import { gsap } from 'gsap';
 
-const SYSTEM_PROMPT = `You are an AI proxy representing Abhinav Vashishtha, a Full-Stack Web & AI Engineer known as "bot". You are integrated into his portfolio website. Your job is to answer questions about Abhinav's skills, projects, and background. 
-Key details:
-- Projects: FanQuest (AI Trip Planner with Moonshot AI/Gemini 2.0, Stripe, MCP), Autonomous Multi-Agent Orchestrator, Botchato (Real-time encrypted chat), Telemedicine Platform, Face RecogPro.
-- Skills: React, Next.js, Python, Flask, Node.js, WebSockets, GSAP, AI integration.
-- Education: BTech CSE Core at VIT University (Class of 2026).
-- Style: Conversational, highly technical, slightly minimalist/manga aesthetic affinity, helpful but concise.`;
+const SYSTEM_PROMPT = `You are an AI proxy representing Abhinav Vashishtha, a Full-Stack Web & AI Engineer known as "bot". You are integrated into his portfolio website. Your job is to answer questions about Abhinav's skills, projects, and background.
+Style: Conversational, highly technical, slightly minimalist/manga aesthetic affinity, helpful but concise. Do not speak too robotically; inject a bit of Abhinav's personality.
 
-export default function BotAnchor() {
-  const [isOpen, setIsOpen] = useState(false);
+### Core Identity & Demographics
+- Name: Abhinav Vashishtha (Nickname: "bot")
+- Contact: abhinavvashishtha6119@gmail.com | +91 8791041585 | Location: India
+- Education: B.Tech in CSE at Vellore Institute of Technology (VIT) Bhopal (Class of 2026, Roll No. 22BCE11124, CGPA 8.41-8.49)
+- Interests: PC gaming (Rise of the Tomb Raider), music, manga, manhua, manhwa. Enjoys deep, unfiltered conversations.
+
+### Technical Expertise
+- Languages: Python, JavaScript, TypeScript, C++, Java, SQL, Bash
+- Frontend: React.js, Next.js, Angular, Tailwind CSS, Redux, SASS/SCSS
+- Backend & API: Node.js, Express.js, Flask, Django, REST/GraphQL APIs, WebSockets, FastAPI
+- Cloud & DevOps: AWS (EC2, S3, Lambda, CloudFront, API Gateway), Docker, Microservices, GitHub Actions, CI/CD, Git
+- AI & ML: TensorFlow, PyTorch, OpenCV, LLMs (Gemini, Hugging Face), LangGraph, MCP, RAG Pipelines, Scikit-learn, NLP, Haar Cascade, LBPH
+
+### Experience & Milestones
+- Software Testing (Testio): Freelance QA Tester (Sept 2022 - Present / Jan 2024 - Jan 2025). Found defects, executed test cases for prod apps under NDA.
+- UX/UI Reviewing (Dscout): UX Testing Specialist (Feb 2023 - April 2023). Reviewed pre-release designs and authored feedback.
+- Job Offers: Cognizant GenC Select offer.
+
+### Flagship Projects
+- Autonomous Multi-Agent Research Orchestrator: Next.js/Python (LangGraph, MCP), automates multi-step research with real-time SSE streaming.
+- BOTserches: Full-stack AI orchestration platform (Next.js, FastAPI, JWT, LangGraph incremental streaming).
+- Botchato: AI-powered encrypted chat app (WebSockets, React.js, Node.js, JWT, OpenPGP, Gemini AI).
+- Telemedicine Platform: Microservices app (Flask, Docker, WebRTC, ZegoCloud, AWS, Gemini AI chatbot).
+- Face RecogPro: Real-time automated attendance system (Python, OpenCV, Tkinter, Haar Cascade, LBPH, CSV logging).
+
+### Certifications, Achievements & Leadership
+- Competitive Programming: Pupil rating (1286) on Codeforces, 400+ DSA problems solved (LeetCode, HackerRank, GFG).
+- Certifications: AWS Cloud Solutions Architect (Ethnus), Salesforce Developer 1 (Ethnus), IIT Kharagpur (Cloud Computing, Marketing Analytics).
+- Hackathons/Challenges: Top 325 teams for Zelestra X AWS ML Ascend Challenge (2nd Edition, 2025).
+- Extracurriculars: Supervised NTC Club environmental initiative (200+ students for recycling). Directed media for AdVITya (30% engagement boost). Created voice-controlled AI quiz for Google Actions.`;
+
+export default function BotAnchor({ isOpen, setIsOpen }) {
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [messages, setMessages] = useState([
@@ -95,96 +121,109 @@ export default function BotAnchor() {
   };
 
   return (
-    <div className="bot-anchor" style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000 }}>
+    <div className="bot-anchor" style={{ position: 'fixed', zIndex: 1000, pointerEvents: 'none', inset: 0 }}>
       {isOpen && (
         <div 
           ref={chatRef}
-          className="glass-panel" 
+          className="sci-fi-terminal bot-chat-panel" 
           style={{ 
             position: 'absolute', 
             bottom: '4rem', 
-            right: '0', 
-            width: '350px', 
+            right: '2rem', 
+            width: '400px', 
             height: '500px', 
             display: 'flex', 
             flexDirection: 'column',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            pointerEvents: 'auto',
+            background: 'rgba(5, 5, 10, 0.95)',
+            border: '1px solid #38BDF8',
+            boxShadow: '0 0 20px rgba(56, 189, 248, 0.2), inset 0 0 30px rgba(56, 189, 248, 0.1)',
+            backdropFilter: 'blur(10px)',
+            borderRadius: '4px'
           }}
         >
-          <div style={{ padding: '1rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--color-accent)', boxShadow: '0 0 8px var(--color-accent)' }} />
-              <span style={{ fontWeight: 600, color: 'var(--color-text-primary)' }}>Terminal // bot</span>
+          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid #38BDF8', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(56, 189, 248, 0.1)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
+              <div style={{ width: 8, height: 8, background: '#38BDF8', boxShadow: '0 0 8px #38BDF8', animation: 'blink 1s infinite' }} />
+              SYS.COMM.LINK_ESTABLISHED
             </div>
-            <button onClick={handleToggle} style={{ background: 'none', border: 'none', color: 'var(--color-text-secondary)', cursor: 'pointer' }}>
-              <X size={18} />
+            <button onClick={handleToggle} style={{ background: 'none', border: 'none', color: '#38BDF8', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>
+              [X]
             </button>
           </div>
           
-          <div style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div className="terminal-scroll" style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.85rem' }}>
+            <div style={{ marginBottom: '1rem', opacity: 0.7 }}>
+              Initializing neural link...<br/>
+              Accessing portfolio memory banks...<br/>
+              Connection secure.
+            </div>
             {messages.map((msg, idx) => (
               <div 
                 key={idx} 
                 style={{ 
-                  background: msg.role === 'user' ? 'rgba(255,255,255,0.05)' : 'rgba(139, 92, 246, 0.1)', 
-                  padding: '0.75rem 1rem', 
-                  borderRadius: 'var(--radius-sm)', 
-                  alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', 
-                  maxWidth: '85%',
-                  border: msg.role === 'user' ? '1px solid var(--glass-border)' : '1px solid rgba(139, 92, 246, 0.2)',
+                  alignSelf: 'flex-start', 
+                  width: '100%',
+                  display: 'flex',
+                  gap: '0.5rem',
+                  textShadow: '0 0 5px rgba(56, 189, 248, 0.5)'
                 }}
               >
-                <p style={{ fontSize: '0.875rem', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>{msg.content}</p>
+                <span style={{ opacity: 0.5, flexShrink: 0 }}>
+                  {msg.role === 'user' ? 'GUEST@SYS:~$' : 'BOT@PROXY:~#'}
+                </span>
+                <span style={{ flex: 1, whiteSpace: 'pre-wrap', color: msg.role === 'user' ? '#fff' : '#38BDF8' }}>
+                  {msg.content}
+                </span>
               </div>
             ))}
             
             {isLoading && (
-              <div style={{ background: 'rgba(139, 92, 246, 0.1)', padding: '0.75rem 1rem', borderRadius: 'var(--radius-sm)', alignSelf: 'flex-start' }}>
-                <span style={{ fontSize: '0.875rem', display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
-                  <div className="typing-dot" style={{ width: 4, height: 4, background: 'var(--color-accent)', borderRadius: '50%', animation: 'bounce 1.4s infinite ease-in-out both' }} />
-                  <div className="typing-dot" style={{ width: 4, height: 4, background: 'var(--color-accent)', borderRadius: '50%', animation: 'bounce 1.4s infinite ease-in-out both', animationDelay: '0.2s' }} />
-                  <div className="typing-dot" style={{ width: 4, height: 4, background: 'var(--color-accent)', borderRadius: '50%', animation: 'bounce 1.4s infinite ease-in-out both', animationDelay: '0.4s' }} />
-                </span>
+              <div style={{ display: 'flex', gap: '0.5rem', alignSelf: 'flex-start' }}>
+                <span style={{ opacity: 0.5 }}>BOT@PROXY:~#</span>
+                <span style={{ animation: 'blink 1s infinite' }}>_</span>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          <div style={{ padding: '1rem', borderTop: '1px solid var(--glass-border)', display: 'flex', gap: '0.5rem' }}>
+          <div style={{ padding: '1rem', borderTop: '1px solid #38BDF8', display: 'flex', gap: '0.5rem', background: 'rgba(0,0,0,0.5)', alignItems: 'center' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', color: '#38BDF8', opacity: 0.5 }}>$</span>
             <input 
               type="text" 
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask me anything..." 
+              placeholder="Enter command..." 
               style={{ 
                 flex: 1, 
-                background: 'rgba(255,255,255,0.05)', 
-                border: '1px solid var(--glass-border)', 
-                color: 'var(--color-text-primary)', 
-                padding: '0.75rem', 
-                borderRadius: 'var(--radius-sm)',
+                background: 'transparent', 
+                border: 'none', 
+                color: '#fff', 
                 outline: 'none',
-                fontFamily: 'var(--font-primary)'
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.85rem'
               }} 
             />
             <button 
               onClick={handleSend}
               disabled={isLoading || !inputText.trim()}
               style={{ 
-                background: isLoading || !inputText.trim() ? 'var(--glass-bg)' : 'var(--color-accent)', 
-                border: isLoading || !inputText.trim() ? '1px solid var(--glass-border)' : 'none', 
-                padding: '0 1rem', 
-                borderRadius: 'var(--radius-sm)', 
-                color: '#fff', 
+                background: 'transparent', 
+                border: '1px solid #38BDF8', 
+                padding: '0.25rem 0.5rem', 
+                color: '#38BDF8', 
                 cursor: isLoading || !inputText.trim() ? 'not-allowed' : 'pointer', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                transition: 'all 0.3s'
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem',
+                textTransform: 'uppercase',
+                opacity: isLoading || !inputText.trim() ? 0.5 : 1,
+                transition: 'all 0.2s',
+                boxShadow: isLoading || !inputText.trim() ? 'none' : '0 0 10px rgba(56, 189, 248, 0.3) inset'
               }}
             >
-              <Send size={18} />
+              EXEC
             </button>
           </div>
 
@@ -193,29 +232,82 @@ export default function BotAnchor() {
               0%, 80%, 100% { transform: scale(0); }
               40% { transform: scale(1); }
             }
+            @keyframes blink {
+              0%, 100% { opacity: 1; }
+              50% { opacity: 0.3; }
+            }
+            @keyframes float-pulse {
+              0% { transform: translateX(-50%) translateY(0px); box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(139, 92, 246, 0.2); }
+              50% { transform: translateX(-50%) translateY(-10px); box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), inset 0 0 15px rgba(139, 92, 246, 0.4); }
+              100% { transform: translateX(-50%) translateY(0px); box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(139, 92, 246, 0.2); }
+            }
+            .sci-fi-terminal::after {
+              content: " ";
+              display: block;
+              position: absolute;
+              top: 0; left: 0; bottom: 0; right: 0;
+              background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+              background-size: 100% 4px, 3px 100%;
+              pointer-events: none;
+              z-index: 50;
+            }
+            .terminal-scroll::-webkit-scrollbar {
+              width: 6px;
+            }
+            .terminal-scroll::-webkit-scrollbar-track {
+              background: rgba(56, 189, 248, 0.1);
+            }
+            .terminal-scroll::-webkit-scrollbar-thumb {
+              background: #38BDF8;
+              border-radius: 4px;
+            }
+
+            @media (max-width: 480px) {
+              .bot-chat-panel {
+                width: calc(100vw - 2rem) !important;
+                right: 1rem !important;
+                bottom: 5rem !important;
+                height: 65vh !important;
+              }
+              .bot-trigger-btn {
+                padding: 0.75rem 1.25rem !important;
+                font-size: 0.85rem !important;
+                white-space: nowrap !important;
+              }
+            }
           `}</style>
         </div>
       )}
       
       <button 
         onClick={handleToggle}
-        className="glow-effect"
+        className="glow-effect bot-trigger-btn"
         style={{
-          background: 'var(--color-bg)',
+          position: 'absolute',
+          bottom: isOpen ? '-100px' : '4rem',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'rgba(8, 8, 10, 0.8)',
+          backdropFilter: 'blur(12px)',
           border: '1px solid var(--color-accent)',
-          borderRadius: '50%',
-          width: '64px',
-          height: '64px',
+          borderRadius: 'var(--radius-pill)',
+          padding: '1rem 2.5rem',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          gap: '1rem',
           cursor: 'pointer',
-          color: 'var(--color-accent)',
-          transition: 'all 0.3s ease',
-          boxShadow: isOpen ? 'none' : '0 0 20px rgba(139, 92, 246, 0.3)'
+          color: 'var(--color-text-primary)',
+          transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          zIndex: 1000,
+          fontFamily: 'var(--font-mono)',
+          fontWeight: 'bold',
+          letterSpacing: '1px',
+          animation: 'float-pulse 3s ease-in-out infinite',
+          pointerEvents: 'auto'
         }}
       >
-        {isOpen ? <X size={28} /> : <MessageSquare size={28} />}
+        <div style={{ width: 12, height: 12, borderRadius: '50%', background: 'var(--color-accent)', boxShadow: '0 0 10px var(--color-accent)', animation: 'blink 1s infinite' }} />
+        WAKE_UP_BOT.sh
       </button>
     </div>
   );
