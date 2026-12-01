@@ -1,61 +1,80 @@
-import React from 'react';
 
 const experiences = [
   {
-    role: 'Software QA Tester',
-    company: 'Testio',
-    desc: 'Executed rigorous manual and exploratory testing across mobile and web applications, documenting structured defects to accelerate resolution times for real-world consumer applications.'
+    role: 'AI Intern',
+    company: 'An AI company',
+    place: 'Remote',
+    dates: 'Nov 2026 – Present',
+    bullets: [
+      'Improved the accuracy and reliability of a client’s AI document-processing outputs, by benchmarking model results against expert-approved reference outputs.',
+      'Strengthened document evaluation quality for the client, by currently building evaluation pipelines and refining prompts across existing LLMs.',
+    ],
+    tech: ['LLMs', 'Prompt Engineering', 'LLM Evaluation Pipelines', 'Document Processing', 'Benchmarking'],
   },
   {
-    role: 'UX Testing Specialist',
-    company: 'Dscout',
-    desc: 'Reviewed pre-release designs, analyzed user navigation flows, and authored comprehensive feedback reports that directly influenced product and design teams.'
-  }
-];
-
-const leadership = [
+    role: 'Freelance AI & Automation Engineer',
+    company: 'Enterprise client',
+    place: 'Remote',
+    dates: '2026',
+    bullets: [
+      "Automated end-to-end long-form video localization across 600+ minutes of enterprise media, by architecting a Python, FastAPI, and ffmpeg pipeline that chunks video under Perso AI's 30-min limit and stitches translated segments.",
+      'Eliminated manual translation QA bottlenecks across multi-stage dubbing runs, by engineering an automated Gemini API validation layer that triggers re-dub retries up to a retry ceiling before human escalation.',
+      'Accelerated localized visual production with 20+ digital art assets delivered to date, by integrating asynchronous Seedream 5.0 Pro API generation workflows into the production service layer.',
+    ],
+    tech: ['Python', 'FastAPI', 'ffmpeg', 'Perso AI', 'Gemini API', 'Seedream 5.0 Pro', 'Automation', 'QA'],
+  },
   {
-    title: 'Digital Media Strategist',
-    desc: 'Directed digital media strategies for university events, increasing engagement by 30%, and mobilized hundreds of students for high-impact environmental drives.'
-  }
+    role: 'Freelance QA Tester',
+    company: 'Crowdtesting platform',
+    place: 'Remote',
+    dates: 'Jan 2024 – Jan 2025',
+    bullets: [
+      'Validated functional mobile release quality across 15+ structured test cases and 10+ reproduced defects for NDA client apps, by executing systematic device testing with detailed step-by-step reproduction logs.',
+    ],
+    tech: ['Manual QA', 'Mobile Testing', 'Defect Reproduction', 'Test Cases'],
+  },
 ];
 
 export default function Experience() {
   return (
-    <section className="section-container exp-section" style={{ padding: '8rem 2rem', position: 'relative', zIndex: 10 }}>
-      <div className="exp-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem' }}>
-        
-        <div>
-          <h2 style={{ fontSize: '2rem', marginBottom: '2rem', color: 'var(--color-text-primary)' }}>Experience</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {experiences.map((exp, i) => (
-              <div key={i} className="glass-panel" style={{ padding: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--color-accent)', marginBottom: '0.5rem' }}>{exp.role}</h3>
-                <div className="font-mono" style={{ fontSize: '0.875rem', color: 'var(--color-accent-secondary)', marginBottom: '1rem' }}>{exp.company}</div>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>{exp.desc}</p>
-              </div>
-            ))}
-          </div>
+    <section id="experience" className="sec">
+      <div className="wrap">
+        <div className="sec-head reveal" data-jp="職歴">
+          <span className="sec-index">03</span>
+          <h2 className="sec-title">Experience</h2>
+          <span className="sec-rule" />
         </div>
 
-        <div>
-          <h2 style={{ fontSize: '2rem', marginBottom: '2rem', color: 'var(--color-text-primary)' }}>Leadership & Impact</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {leadership.map((item, i) => (
-              <div key={i} className="glass-panel" style={{ padding: '2rem', borderLeft: '4px solid var(--color-accent-secondary)' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>{item.title}</h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>{item.desc}</p>
+        <div className="col-stack">
+          {experiences.map((exp, index) => (
+            <article
+              className="pixel-panel entry entry-wide reveal"
+              key={exp.role}
+              style={{ borderLeftColor: index === 0 ? 'var(--mint)' : 'var(--pink)', '--d': `${120 + index * 90}ms` }}
+            >
+              <div className="entry-head">
+                <h3>{exp.role}</h3>
+                <span className="entry-dates">{exp.dates}</span>
               </div>
-            ))}
-          </div>
+              <div className="org pink">
+                {exp.company} · {exp.place}
+              </div>
+              <ul className="entry-list">
+                {exp.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+              <div className="tags">
+                {exp.tech.map((t) => (
+                  <span className="tag" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
-
       </div>
-      <style>{`
-        @media (max-width: 768px) {
-          .exp-section { padding: 4rem 1rem !important; }
-        }
-      `}</style>
     </section>
   );
 }

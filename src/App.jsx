@@ -1,34 +1,62 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import CaseStudies from './components/CaseStudies';
+import Ticker from './components/Ticker';
+import Projects from './components/Projects';
+import About from './components/About';
 import Experience from './components/Experience';
+import Skills from './components/Skills';
 import Education from './components/Education';
+import Achievements from './components/Achievements';
+import Contact from './components/Contact';
 import BotAnchor from './components/BotAnchor';
-import MangaToggle from './components/MangaToggle';
-import './styles/MangaLayout.css';
+import Ambient from './components/Ambient';
+import HudRail from './components/HudRail';
+import DeckRail from './components/DeckRail';
+import useReveal from './hooks/useReveal';
 
 function App() {
-  const [isManga, setIsManga] = useState(true);
+  const [isNight, setIsNight] = useState(false);
   const [isBotOpen, setIsBotOpen] = useState(false);
+  const [openProject, setOpenProject] = useState(null);
+
+  useReveal();
 
   useEffect(() => {
-    if (isManga) {
-      document.body.classList.add('manga-mode');
-    } else {
-      document.body.classList.remove('manga-mode');
-    }
-  }, [isManga]);
+    document.body.classList.toggle('theme-night', isNight);
+  }, [isNight]);
 
   return (
     <>
-      <Navbar />
-      <Hero setIsBotOpen={setIsBotOpen} />
-      <CaseStudies isManga={isManga} />
-      <Experience />
-      <Education />
+      <Ambient />
+      <HudRail />
+      <DeckRail />
+      <Navbar isNight={isNight} toggleTheme={() => setIsNight((current) => !current)} />
+      <main>
+        <Hero setIsBotOpen={setIsBotOpen} onOpenProject={setOpenProject} />
+        <Ticker />
+        <Projects openId={openProject} setOpenId={setOpenProject} />
+        <About />
+        <Experience />
+        <Skills />
+        <Education />
+        <Achievements />
+        <Contact />
+      </main>
+
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <span>© 2026 Abhinav Vashishtha · India</span>
+          <span>
+            Built with React · Vite ·{' '}
+            <a href="https://github.com/g0dofbot" target="_blank" rel="noreferrer">
+              g0dofbot
+            </a>
+          </span>
+        </div>
+      </footer>
+
       <BotAnchor isOpen={isBotOpen} setIsOpen={setIsBotOpen} />
-      <MangaToggle isManga={isManga} setIsManga={setIsManga} />
     </>
   );
 }

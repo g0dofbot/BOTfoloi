@@ -1,5 +1,5 @@
-import React from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Globe, Mail } from 'lucide-react';
 
 const GithubIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -14,46 +14,120 @@ const LinkedinIcon = () => (
     <circle cx="4" cy="4" r="2"></circle>
   </svg>
 );
-export default function Navbar() {
-  return (
-    <nav 
-      className="glass-panel"
-      style={{
-        position: 'fixed',
-        top: '1rem',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: '90%',
-        maxWidth: '1200px',
-        padding: '0.75rem 2rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        zIndex: 2000,
-        borderRadius: 'var(--radius-pill)',
-      }}
-    >
-      <div className="font-mono" style={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--color-accent)' }}>
-        {"< AV />"}
-      </div>
-      
-      <div className="nav-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-        <a href="#work" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Work</a>
-        <a href="#experience" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Experience</a>
-        <a href="#education" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>Education</a>
-      </div>
 
-      <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
-        <a href="https://github.com/g0dofbot" target="_blank" rel="noreferrer" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><GithubIcon /></a>
-        <a href="https://linkedin.com/in/abhinav-vashishtha-godofbot" target="_blank" rel="noreferrer" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><LinkedinIcon /></a>
-        <a href="mailto:abhinavvashishtha6119@gmail.com" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><Mail size={18} /></a>
-        <a href="tel:8791041585" style={{ color: 'var(--color-text-secondary)', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-accent)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}><Phone size={18} /></a>
+const links = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Navbar({ isNight, toggleTheme }) {
+  const [isStuck, setIsStuck] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    let frame = 0;
+
+    const read = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setIsStuck(window.scrollY > 12);
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = links.map((link) => document.getElementById(link.id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const hero = document.getElementById('top');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // the hero is not a nav link, so landing back on it clears the trail
+          if (entry.target.id === 'top') {
+            if (entry.isIntersecting) setActiveSection('');
+            return;
+          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-42% 0px -50% 0px', threshold: 0 }
+    );
+
+    if (hero) observer.observe(hero);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <nav className={`nav${isStuck ? ' is-stuck' : ''}`}>
+      <div className="nav-inner">
+        <a href="#top" className="nav-logo" aria-label="Abhinav Vashishtha, back to top">
+          <span>&lt;</span>AV<span>/&gt;</span>
+        </a>
+
+        <div className="nav-links">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={activeSection === link.id ? 'is-active' : undefined}
+              aria-current={activeSection === link.id ? 'true' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="nav-icons">
+          <a href="https://github.com/g0dofbot" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GithubIcon />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/abhinav-vashishtha-godofbot/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon />
+          </a>
+          <a href="mailto:abhinavvashishtha14@gmail.com" aria-label="Email">
+            <Mail size={18} />
+          </a>
+          <a href="https://botfoolio.vercel.app/" target="_blank" rel="noreferrer" aria-label="Portfolio">
+            <Globe size={18} />
+          </a>
+          <button
+            type="button"
+            className="theme-switch"
+            onClick={toggleTheme}
+            aria-pressed={isNight}
+            title={isNight ? 'Switch to the paper edition' : 'Switch to the night edition'}
+          >
+            <b>{isNight ? '☀' : '☾'}</b>
+            <span>{isNight ? 'PAPER' : 'NIGHT'}</span>
+          </button>
+        </div>
       </div>
-      <style>{`
-        @media (max-width: 768px) {
-          .nav-links { display: none !important; }
-        }
-      `}</style>
+      <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} />
     </nav>
   );
 }

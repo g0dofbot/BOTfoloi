@@ -1,30 +1,45 @@
-import React from 'react';
+const education = [
+  {
+    school: 'Vellore Institute of Technology (VIT)',
+    course: 'B.Tech in Computer Science Engineering',
+    year: 'Sep 2022 – Oct 2026',
+    accent: 'var(--violet)',
+    note: 'CGPA 8.47 / 10.0 (~85%). Recent graduate — all coursework and exams complete; holds a Provisional Degree Certificate.',
+  },
+  {
+    school: 'School',
+    course: '10th & 12th grade',
+    year: '75%+ aggregate',
+    accent: 'var(--amber)',
+    note: 'Science stream (PCM) in 12th grade.',
+  },
+];
 
 export default function Education() {
   return (
-    <section id="education" className="section-container edu-section" style={{ padding: '6rem 2rem', position: 'relative', zIndex: 10 }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '3rem', color: 'var(--color-text-primary)' }}>Education</h2>
-      
-      <div style={{ display: 'flex', flexDirection: 'row', gap: '2rem', flexWrap: 'wrap', alignItems: 'stretch' }}>
-        
-        <div className="glass-panel" style={{ flex: '1 1 280px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid var(--color-accent)' }}>
-          <h3 style={{ fontSize: '1.5rem', color: 'var(--color-text-primary)' }}>VIT University, Bhopal</h3>
-          <div className="font-mono" style={{ color: 'var(--color-accent-secondary)', fontSize: '0.875rem' }}>BTech in CSE Core</div>
-          <p style={{ color: 'var(--color-text-secondary)' }}>Class of 2026</p>
+    <section id="education" className="sec">
+      <div className="wrap">
+        <div className="sec-head reveal" data-jp="学歴">
+          <span className="sec-index">05</span>
+          <h2 className="sec-title">Education</h2>
+          <span className="sec-rule" />
         </div>
 
-        <div className="glass-panel" style={{ flex: '1 1 280px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '4px solid var(--color-accent-secondary)' }}>
-          <h3 style={{ fontSize: '1.5rem', color: 'var(--color-text-primary)' }}>Agra Public School</h3>
-          <div className="font-mono" style={{ color: 'var(--color-accent-secondary)', fontSize: '0.875rem' }}>PCM (Science)</div>
-          <p style={{ color: 'var(--color-text-secondary)' }}>Class of 2021</p>
+        <div className="grid-2">
+          {education.map((item, index) => (
+            <article
+              className="pixel-panel entry reveal"
+              key={item.school}
+              style={{ borderLeftColor: item.accent, '--d': `${120 + index * 90}ms` }}
+            >
+              <h3>{item.school}</h3>
+              <div className="org mint">{item.course}</div>
+              <p className="meta">{item.year}</p>
+              <p className="entry-note">{item.note}</p>
+            </article>
+          ))}
         </div>
-
       </div>
-      <style>{`
-        @media (max-width: 768px) {
-          .edu-section { padding: 4rem 1rem !important; }
-        }
-      `}</style>
     </section>
   );
 }

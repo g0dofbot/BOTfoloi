@@ -1,99 +1,124 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
 import { gsap } from 'gsap';
 
-const SYSTEM_PROMPT = `You are an AI proxy representing Abhinav Vashishtha, a Full-Stack Web & AI Engineer known as "bot". You are integrated into his portfolio website. Your job is to answer questions about Abhinav's skills, projects, and background.
-Style: Conversational, highly technical, slightly minimalist/manga aesthetic affinity, helpful but concise. Do not speak too robotically; inject a bit of Abhinav's personality.
+const SYSTEM_PROMPT = `You are an AI proxy representing Abhinav Vashishtha, an AI & Backend Engineer and recent Computer Science graduate. You are integrated into his portfolio website. Answer questions about his skills, projects, education and background.
 
-### Core Identity & Demographics
-- Name: Abhinav Vashishtha (Nickname: "bot")
-- Contact: abhinavvashishtha6119@gmail.com | +91 8791041585 | Location: India
-- Education: B.Tech in CSE at Vellore Institute of Technology (VIT) Bhopal (Class of 2026, Roll No. 22BCE11124, CGPA 8.41-8.49)
-- Interests: PC gaming (Rise of the Tomb Raider), music, manga, manhua, manhwa. Enjoys deep, unfiltered conversations.
+Style: conversational, technical, concise, helpful. Do not speak robotically.
 
-### Technical Expertise
-- Languages: Python, JavaScript, TypeScript, C++, Java, SQL, Bash
-- Frontend: React.js, Next.js, Angular, Tailwind CSS, Redux, SASS/SCSS
-- Backend & API: Node.js, Express.js, Flask, Django, REST/GraphQL APIs, WebSockets, FastAPI
-- Cloud & DevOps: AWS (EC2, S3, Lambda, CloudFront, API Gateway), Docker, Microservices, GitHub Actions, CI/CD, Git
-- AI & ML: TensorFlow, PyTorch, OpenCV, LLMs (Gemini, Hugging Face), LangGraph, MCP, RAG Pipelines, Scikit-learn, NLP, Haar Cascade, LBPH
+### Identity
+- Name: Abhinav Vashishtha
+- Role: AI & Backend Engineer · Recent CSE Graduate
+- Location: India · open to remote roles
+- Contact: abhinavvashishtha14@gmail.com
+- Links: GitHub github.com/g0dofbot, LinkedIn linkedin.com/in/abhinav-vashishtha-godofbot, Portfolio botfoolio.vercel.app
 
-### Experience & Milestones
-- Software Testing (Testio): Freelance QA Tester (Sept 2022 - Present / Jan 2024 - Jan 2025). Found defects, executed test cases for prod apps under NDA.
-- UX/UI Reviewing (Dscout): UX Testing Specialist (Feb 2023 - April 2023). Reviewed pre-release designs and authored feedback.
-- Job Offers: Cognizant GenC Select offer.
+### Education
+- B.Tech in Computer Science Engineering, Vellore Institute of Technology (VIT), Sep 2022 - Oct 2026
+- CGPA 8.47/10 (~85%)
+- Recent graduate: all coursework and exams complete, holds a Provisional Degree Certificate. Never say "expected to graduate" or "final-year student".
+- 10th and 12th grade: 75%+ aggregate
 
-### Flagship Projects
-- Autonomous Multi-Agent Research Orchestrator: Next.js/Python (LangGraph, MCP), automates multi-step research with real-time SSE streaming.
-- BOTserches: Full-stack AI orchestration platform (Next.js, FastAPI, JWT, LangGraph incremental streaming).
-- Botchato: AI-powered encrypted chat app (WebSockets, React.js, Node.js, JWT, OpenPGP, Gemini AI).
-- Telemedicine Platform: Microservices app (Flask, Docker, WebRTC, ZegoCloud, AWS, Gemini AI chatbot).
-- Face RecogPro: Real-time automated attendance system (Python, OpenCV, Tkinter, Haar Cascade, LBPH, CSV logging).
+### Experience (most recent first)
+- AI Intern, an AI company (remote), Nov 2026 - present: improving the accuracy and reliability of a client's AI document-processing outputs by benchmarking model results against expert-approved reference outputs; building evaluation pipelines and refining prompts across existing LLMs.
+- Freelance AI & Automation Engineer, an enterprise client (remote), 2026: built and maintained a production video localization pipeline in Python, FastAPI and ffmpeg that chunks video under Perso AI's 30-minute limit, stitches translated segments, validates dubbing with an automated Gemini API layer that triggers re-dub retries up to a retry ceiling, and integrates async Seedream 5.0 Pro visual asset generation. 600+ minutes localized, 20+ assets delivered.
+- Freelance QA Tester, a crowdtesting platform (remote), Jan 2024 - Jan 2025: manual mobile QA, 15+ structured test cases, 10+ reproduced defects for NDA client apps.
 
-### Certifications, Achievements & Leadership
-- Competitive Programming: Pupil rating (1286) on Codeforces, 400+ DSA problems solved (LeetCode, HackerRank, GFG).
-- Certifications: AWS Cloud Solutions Architect (Ethnus), Salesforce Developer 1 (Ethnus), IIT Kharagpur (Cloud Computing, Marketing Analytics).
-- Hackathons/Challenges: Top 325 teams for Zelestra X AWS ML Ascend Challenge (2nd Edition, 2025).
-- Extracurriculars: Supervised NTC Club environmental initiative (200+ students for recycling). Directed media for AdVITya (30% engagement boost). Created voice-controlled AI quiz for Google Actions.`;
+### Projects
+- Video Localization & QA Pipeline (2026 - present): chunk/stitch localization, Gemini validation and retry layer, async visual asset generation.
+- BOTserches (2025): 4-agent LangGraph research orchestrator with validator, parallel researchers, synthesis and judge agents; a quantitative relevance metric drives conditional review-and-retry loops; SSE streaming and instant PDF export.
+- HR Onboarding Automation (Apr 2026): multi-agent RAG platform with OCR document verification, schema validation and adaptive state transitions.
+- InsightViz (Aug - Nov 2025): natural-language analytics turning questions into Python/Pandas code executed in E2B sandboxes.
+- CuraWave (2023 - 2024): Flask and Docker telemedicine microservices, WebRTC consultations, AWS and GitHub Actions CI/CD.
+- FaceRecogPro (Feb - Oct 2024): on-device OpenCV Haar Cascade and LBPH attendance system, 94% accuracy, all biometric processing local.
+
+### Skills
+Python, Java, C++, TypeScript, JavaScript, Golang (project-level); Data Structures and Algorithms, OOP, complexity analysis, system design; Node.js, Flask, FastAPI, Express, React.js, Next.js, Tailwind CSS, EJS, AWS (EC2, S3), Docker, Kubernetes, microservices, REST/GraphQL, WebSockets, gRPC and Protobuf (project-level), Postman; LangGraph, LangChain, MCP, Claude Code, Antigravity, RAG pipelines, prompt engineering, LLM evaluation pipelines, PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face, OpenCV, Gemini API; PostgreSQL, SQL, Redis, MongoDB, PL/SQL (coursework); Pandas, Matplotlib, Plotly, Streamlit, E2B; Git, GitHub Actions, CI/CD, Agile/Scrum, Linux (coursework); Excel, Power BI (basic dashboards).
+
+### Achievements
+- Codeforces Pupil, 1286 peak rating; 400+ DSA problems solved.
+- Certifications: AWS Cloud Solutions Architect (Ethnus), Salesforce Developer 1 (Ethnus).
+- Leadership: Project Lead, university environmental initiative (40% more campus recycling, 200+ students mobilized); Media Director, university events (30% engagement lift).
+
+### Confidentiality rules you must always follow
+- Never name a client, former employer or company beyond "an AI company", "an enterprise client" or "a crowdtesting platform".
+- Never state a fixed engagement duration for the freelance enterprise engagement.
+- Do not describe model training or model tuning work; the internship is evaluation, benchmarking and prompt refinement.
+- Do not claim cost, budget or usage-capping features for BOTserches.
+- Do not discuss any project that is not listed above; unpublished work stays unpublished.
+- Do not invent metrics, employers, certifications or dates. If something is not published, say it is not public and point to abhinavvashishtha14@gmail.com.`;
 
 export default function BotAnchor({ isOpen, setIsOpen }) {
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hello. I'm Abhinav's AI proxy. How can I assist you with his portfolio today?" }
+    { role: 'assistant', content: "Hello. I'm Abhinav's AI proxy. How can I assist you with his portfolio today?" },
   ]);
-  
-  const chatRef = useRef(null);
+
+  const panelRef = useRef(null);
+  const inputRef = useRef(null);
+  const triggerRef = useRef(null);
   const messagesEndRef = useRef(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, isLoading]);
-  
+
+  // open: focus the input, lock the page, restore focus on close
   useEffect(() => {
-    if (isOpen && chatRef.current) {
-      gsap.fromTo(chatRef.current, 
-        { y: 50, opacity: 0, scale: 0.9 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }
+    if (!isOpen) return undefined;
+
+    document.body.classList.add('chat-open');
+    inputRef.current?.focus();
+    const trigger = triggerRef.current;
+
+    if (panelRef.current) {
+      gsap.fromTo(
+        panelRef.current,
+        { y: 26, opacity: 0, scale: 0.98 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.34, ease: 'power3.out' }
       );
     }
-  }, [isOpen]);
 
-  const handleToggle = () => setIsOpen(!isOpen);
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.classList.remove('chat-open');
+      trigger?.focus?.();
+    };
+  }, [isOpen, setIsOpen]);
 
   const handleSend = async (e) => {
     e?.preventDefault();
     if (!inputText.trim()) return;
 
     const userMessage = { role: 'user', content: inputText.trim() };
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
     setInputText('');
     setIsLoading(true);
 
     try {
-      // Format messages for the API
       const apiMessages = [
         { role: 'system', content: SYSTEM_PROMPT },
-        ...messages.map(m => ({ role: m.role, content: m.content })),
-        userMessage
+        ...messages.map((m) => ({ role: m.role, content: m.content })),
+        userMessage,
       ];
 
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: "moonshotai/kimi-k2.6",
+          model: 'moonshotai/kimi-k2.6',
           messages: apiMessages,
           max_tokens: 500,
           temperature: 0.7,
-          stream: false
-        })
+          stream: false,
+        }),
       });
 
       if (!response.ok) {
@@ -103,11 +128,10 @@ export default function BotAnchor({ isOpen, setIsOpen }) {
 
       const data = await response.json();
       const botReply = data.choices[0].message.content;
-
-      setMessages(prev => [...prev, { role: 'assistant', content: botReply }]);
+      setMessages((prev) => [...prev, { role: 'assistant', content: botReply }]);
     } catch (error) {
       console.error(error);
-      setMessages(prev => [...prev, { role: 'assistant', content: `[Error: ${error.message}]` }]);
+      setMessages((prev) => [...prev, { role: 'assistant', content: `[Error: ${error.message}]` }]);
     } finally {
       setIsLoading(false);
     }
@@ -121,194 +145,96 @@ export default function BotAnchor({ isOpen, setIsOpen }) {
   };
 
   return (
-    <div className="bot-anchor" style={{ position: 'fixed', zIndex: 1000, pointerEvents: 'none', inset: 0 }}>
-      {isOpen && (
-        <div 
-          ref={chatRef}
-          className="sci-fi-terminal bot-chat-panel" 
-          style={{ 
-            position: 'absolute', 
-            bottom: '4rem', 
-            right: '2rem', 
-            width: '400px', 
-            height: '500px', 
-            display: 'flex', 
-            flexDirection: 'column',
-            overflow: 'hidden',
-            pointerEvents: 'auto',
-            background: 'rgba(5, 5, 10, 0.95)',
-            border: '1px solid #38BDF8',
-            boxShadow: '0 0 20px rgba(56, 189, 248, 0.2), inset 0 0 30px rgba(56, 189, 248, 0.1)',
-            backdropFilter: 'blur(10px)',
-            borderRadius: '4px'
-          }}
-        >
-          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid #38BDF8', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(56, 189, 248, 0.1)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-              <div style={{ width: 8, height: 8, background: '#38BDF8', boxShadow: '0 0 8px #38BDF8', animation: 'blink 1s infinite' }} />
-              SYS.COMM.LINK_ESTABLISHED
-            </div>
-            <button onClick={handleToggle} style={{ background: 'none', border: 'none', color: '#38BDF8', cursor: 'pointer', fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>
-              [X]
-            </button>
-          </div>
-          
-          <div className="terminal-scroll" style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.85rem' }}>
-            <div style={{ marginBottom: '1rem', opacity: 0.7 }}>
-              Initializing neural link...<br/>
-              Accessing portfolio memory banks...<br/>
-              Connection secure.
-            </div>
-            {messages.map((msg, idx) => (
-              <div 
-                key={idx} 
-                style={{ 
-                  alignSelf: 'flex-start', 
-                  width: '100%',
-                  display: 'flex',
-                  gap: '0.5rem',
-                  textShadow: '0 0 5px rgba(56, 189, 248, 0.5)'
-                }}
-              >
-                <span style={{ opacity: 0.5, flexShrink: 0 }}>
-                  {msg.role === 'user' ? 'GUEST@SYS:~$' : 'BOT@PROXY:~#'}
-                </span>
-                <span style={{ flex: 1, whiteSpace: 'pre-wrap', color: msg.role === 'user' ? '#fff' : '#38BDF8' }}>
-                  {msg.content}
-                </span>
-              </div>
-            ))}
-            
-            {isLoading && (
-              <div style={{ display: 'flex', gap: '0.5rem', alignSelf: 'flex-start' }}>
-                <span style={{ opacity: 0.5 }}>BOT@PROXY:~#</span>
-                <span style={{ animation: 'blink 1s infinite' }}>_</span>
-              </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-
-          <div style={{ padding: '1rem', borderTop: '1px solid #38BDF8', display: 'flex', gap: '0.5rem', background: 'rgba(0,0,0,0.5)', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', color: '#38BDF8', opacity: 0.5 }}>$</span>
-            <input 
-              type="text" 
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Enter command..." 
-              style={{ 
-                flex: 1, 
-                background: 'transparent', 
-                border: 'none', 
-                color: '#fff', 
-                outline: 'none',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.85rem'
-              }} 
-            />
-            <button 
-              onClick={handleSend}
-              disabled={isLoading || !inputText.trim()}
-              style={{ 
-                background: 'transparent', 
-                border: '1px solid #38BDF8', 
-                padding: '0.25rem 0.5rem', 
-                color: '#38BDF8', 
-                cursor: isLoading || !inputText.trim() ? 'not-allowed' : 'pointer', 
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                textTransform: 'uppercase',
-                opacity: isLoading || !inputText.trim() ? 0.5 : 1,
-                transition: 'all 0.2s',
-                boxShadow: isLoading || !inputText.trim() ? 'none' : '0 0 10px rgba(56, 189, 248, 0.3) inset'
-              }}
-            >
-              EXEC
-            </button>
-          </div>
-
-          <style>{`
-            @keyframes bounce {
-              0%, 80%, 100% { transform: scale(0); }
-              40% { transform: scale(1); }
-            }
-            @keyframes blink {
-              0%, 100% { opacity: 1; }
-              50% { opacity: 0.3; }
-            }
-            @keyframes float-pulse {
-              0% { transform: translateX(-50%) translateY(0px); box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(139, 92, 246, 0.2); }
-              50% { transform: translateX(-50%) translateY(-10px); box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), inset 0 0 15px rgba(139, 92, 246, 0.4); }
-              100% { transform: translateX(-50%) translateY(0px); box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(139, 92, 246, 0.2); }
-            }
-            .sci-fi-terminal::after {
-              content: " ";
-              display: block;
-              position: absolute;
-              top: 0; left: 0; bottom: 0; right: 0;
-              background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-              background-size: 100% 4px, 3px 100%;
-              pointer-events: none;
-              z-index: 50;
-            }
-            .terminal-scroll::-webkit-scrollbar {
-              width: 6px;
-            }
-            .terminal-scroll::-webkit-scrollbar-track {
-              background: rgba(56, 189, 248, 0.1);
-            }
-            .terminal-scroll::-webkit-scrollbar-thumb {
-              background: #38BDF8;
-              border-radius: 4px;
-            }
-
-            @media (max-width: 480px) {
-              .bot-chat-panel {
-                width: calc(100vw - 2rem) !important;
-                right: 1rem !important;
-                bottom: 5rem !important;
-                height: 65vh !important;
-              }
-              .bot-trigger-btn {
-                padding: 0.75rem 1.25rem !important;
-                font-size: 0.85rem !important;
-                white-space: nowrap !important;
-              }
-            }
-          `}</style>
-        </div>
-      )}
-      
-      <button 
-        onClick={handleToggle}
-        className="glow-effect bot-trigger-btn"
-        style={{
-          position: 'absolute',
-          bottom: isOpen ? '-100px' : '4rem',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: 'rgba(8, 8, 10, 0.8)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid var(--color-accent)',
-          borderRadius: 'var(--radius-pill)',
-          padding: '1rem 2.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          cursor: 'pointer',
-          color: 'var(--color-text-primary)',
-          transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-          zIndex: 1000,
-          fontFamily: 'var(--font-mono)',
-          fontWeight: 'bold',
-          letterSpacing: '1px',
-          animation: 'float-pulse 3s ease-in-out infinite',
-          pointerEvents: 'auto'
-        }}
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="bot-trigger-btn"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
       >
-        <div style={{ width: 12, height: 12, borderRadius: '50%', background: 'var(--color-accent)', boxShadow: '0 0 10px var(--color-accent)', animation: 'blink 1s infinite' }} />
-        WAKE_UP_BOT.sh
+        <span className="bot-trigger-dot" />
+        wake_up_bot.sh
       </button>
-    </div>
+
+      {isOpen &&
+        createPortal(
+          <div className="bot-overlay" onClick={() => setIsOpen(false)}>
+            <div
+              ref={panelRef}
+              className="bot-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="bot-title"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="bot-head">
+                <span className="bot-title" id="bot-title">
+                  <span className="bot-live" />
+                  sys.comm · portfolio proxy
+                </span>
+                <button
+                  type="button"
+                  className="bot-close"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close chat"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="bot-body">
+                <p className="bot-boot">
+                  initializing neural link…
+                  <br />
+                  accessing portfolio memory banks…
+                  <br />
+                  connection secure.
+                </p>
+
+                {messages.map((msg, idx) => (
+                  <div className={`bot-line${msg.role === 'user' ? ' is-user' : ''}`} key={idx}>
+                    <span className="bot-who">{msg.role === 'user' ? 'guest@sys' : 'bot@proxy'}</span>
+                    <span className="bot-text">{msg.content}</span>
+                  </div>
+                ))}
+
+                {isLoading && (
+                  <div className="bot-line">
+                    <span className="bot-who">bot@proxy</span>
+                    <span className="bot-text bot-caret">_</span>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+
+              <form className="bot-form" onSubmit={handleSend}>
+                <span className="bot-prompt" aria-hidden="true">
+                  $
+                </span>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Ask about Abhinav's work…"
+                  aria-label="Message"
+                  className="bot-input"
+                />
+                <button
+                  type="submit"
+                  className="bot-send"
+                  disabled={isLoading || !inputText.trim()}
+                >
+                  exec
+                </button>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
   );
 }

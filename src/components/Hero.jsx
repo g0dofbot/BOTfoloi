@@ -1,162 +1,156 @@
-import React, { useRef, useEffect } from 'react';
-import { gsap } from 'gsap';
+import { lazy, Suspense, useRef, useState } from 'react';
+import PixelSprite from './PixelSprite';
+import { projects } from '../data/projects';
 
-export default function Hero({ setIsBotOpen }) {
-  const containerRef = useRef(null);
-  const badge1Ref = useRef(null);
-  const badge2Ref = useRef(null);
-  const badge3Ref = useRef(null);
-  const badge4Ref = useRef(null);
+const PanelScene = lazy(() => import('./PanelScene'));
 
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const { clientX, clientY } = e;
-      const xPos = (clientX / window.innerWidth - 0.5) * 20;
-      const yPos = (clientY / window.innerHeight - 0.5) * 20;
+const stats = [
+  { dot: 'var(--teal)', label: 'LOCATION', value: 'India · Open to remote' },
+  { dot: 'var(--red)', label: 'DEGREE', value: 'B.Tech CSE, VIT · 8.47 CGPA' },
+  { dot: 'var(--gold)', label: 'FOCUS', value: 'Agentic AI · Backend' },
+  { dot: 'var(--blue)', label: 'RATING', value: 'Codeforces 1286 · Pupil' },
+];
 
-      gsap.to(badge1Ref.current, { x: xPos * 1.5, y: yPos * 1.5, duration: 0.5, ease: 'power2.out' });
-      gsap.to(badge2Ref.current, { x: -xPos * 2, y: -yPos * 2, duration: 0.5, ease: 'power2.out' });
-      gsap.to(badge3Ref.current, { x: xPos * -1.2, y: yPos * 1.8, duration: 0.5, ease: 'power2.out' });
-      gsap.to(badge4Ref.current, { x: -xPos * 1.5, y: -yPos * 1.5, duration: 0.5, ease: 'power2.out' });
-    };
+const name = ['Abhinav', 'Vashishtha'];
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+export default function Hero({ setIsBotOpen, onOpenProject }) {
+  const heroRef = useRef(null);
+  const clearTimer = useRef(0);
+  const [hoverId, setHoverId] = useState(null);
+  const [flipId, setFlipId] = useState(null);
+
+  // pointer position drives the spotlight and the scene's parallax
+  const handlePointerMove = (event) => {
+    const node = heroRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    node.style.setProperty('--mx', String(((event.clientX - rect.left) / rect.width) * 100));
+    node.style.setProperty('--my', String(((event.clientY - rect.top) / rect.height) * 100));
+  };
+
+  // a short grace period lets the pointer travel from a sheet to the caption bar
+  const handleHover = (id) => {
+    window.clearTimeout(clearTimer.current);
+    if (id) {
+      setHoverId(id);
+      return;
+    }
+    clearTimer.current = window.setTimeout(() => setHoverId(null), 320);
+  };
+
+  const activeId = hoverId || flipId;
+  const activeIndex = projects.findIndex((project) => project.id === activeId);
+  const active = activeIndex === -1 ? null : projects[activeIndex];
+  const isFlipped = Boolean(flipId) && flipId === activeId;
 
   return (
-    <section 
-      ref={containerRef}
-      className="section-container" 
-      style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}
-    >
-      <div style={{ maxWidth: '800px', zIndex: 10, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        <img 
-          src="/pp.jpg" 
-          alt="Abhinav Vashishtha" 
-          className="glow-effect"
-          style={{ 
-            width: '140px', 
-            height: '140px', 
-            borderRadius: '50%', 
-            objectFit: 'cover', 
-            border: '2px solid var(--color-accent)', 
-            boxShadow: '0 0 30px rgba(139, 92, 246, 0.4)' 
-          }} 
-        />
+    <section id="top" className="hero" ref={heroRef} onPointerMove={handlePointerMove}>
+      <div className="wrap hero-grid">
         <div>
-          <h1 style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', letterSpacing: '-0.02em', marginBottom: '1rem', marginTop: 0 }}>
-            Abhinav <span className="text-accent glow-text" style={{ fontStyle: 'italic' }}>Vashishtha</span>
+          <span className="eyebrow reveal">
+            <span className="chip-dot" style={{ background: 'var(--teal)' }} />
+            India · open to remote roles
+          </span>
+
+          <h1 className="hero-title" aria-label="Abhinav Vashishtha">
+            {name.map((word, wordIndex) => (
+              <span
+                key={word}
+                className={`line${wordIndex === 1 ? ' name-accent' : ''}`}
+                aria-hidden="true"
+              >
+                {Array.from(word).map((char, charIndex) => (
+                  <span className="ch" key={`${char}-${charIndex}`} style={{ '--i': wordIndex * 8 + charIndex }}>
+                    <span className="ch-in">{char}</span>
+                  </span>
+                ))}
+              </span>
+            ))}
           </h1>
-          <p style={{ fontSize: 'clamp(1.125rem, 2vw, 1.5rem)', color: 'var(--color-text-secondary)', marginBottom: '2rem', maxWidth: '600px' }}>
-            A Full-Stack Web & AI Engineer known as "<span 
-              className="text-accent font-mono" 
-              style={{ cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '4px', position: 'relative', zIndex: 50 }}
-              onClick={() => setIsBotOpen(true)}
-              onMouseEnter={(e) => e.target.style.textShadow = '0 0 10px var(--color-accent)'}
-              onMouseLeave={(e) => e.target.style.textShadow = 'none'}
-            >bot</span>" among peers. Balancing rigorous technical architecture with a conversational, deep-thinking approach.
+
+          <p className="hero-role reveal" style={{ '--d': '260ms' }}>
+            AI &amp; Backend Engineer · Recent CSE Graduate
           </p>
+
+          <p className="hero-sub reveal" style={{ '--d': '320ms' }}>
+            I build agentic AI systems, production automation pipelines, and reliable backend services.
+          </p>
+
+          <p className="hero-desc reveal" style={{ '--d': '380ms' }}>
+            Recent B.Tech Computer Science graduate from VIT with hands-on experience building AI
+            automation pipelines, multi-agent research systems, and full-stack backend services.
+            Currently working on AI evaluation and document-processing improvements for a client, and
+            previously built a production video localization and QA pipeline for an enterprise client.
+          </p>
+
+          <div className="hero-actions reveal" style={{ '--d': '460ms' }}>
+            <a className="btn btn-primary" href="#projects">
+              View Projects
+            </a>
+            <a className="btn" href="/resume.pdf" download>
+              Download Resume
+            </a>
+            <a className="btn" href="#contact">
+              Contact
+            </a>
+            <button type="button" className="btn btn-ghost" onClick={() => setIsBotOpen(true)}>
+              Ask the bot
+            </button>
+          </div>
+        </div>
+
+        <div className="hero-visual reveal" style={{ '--d': '300ms' }}>
+          <div className="hero-stage">
+            <Suspense fallback={<div className="hero-stage-fallback" aria-hidden="true" />}>
+              <PanelScene projects={projects} onHover={handleHover} onFlip={setFlipId} />
+            </Suspense>
+          </div>
+
+          <div
+            className={`hero-plate-tag${active ? ' is-live' : ''}`}
+            onPointerEnter={() => window.clearTimeout(clearTimer.current)}
+            onPointerLeave={() => handleHover(null)}
+          >
+            {active ? (
+              <>
+                <span className="plate-count">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                </span>
+                <b>{active.title}</b>
+                <span className="plate-date">{active.dates}</span>
+                <button
+                  type="button"
+                  className="plate-link"
+                  onClick={() => onOpenProject?.(active.id)}
+                >
+                  {isFlipped ? 'open case study' : 'case study'}
+                </button>
+              </>
+            ) : (
+              <span>fig. 01 — collected works · hover a sheet</span>
+            )}
+          </div>
+
+          <aside className="sys-window hero-readout">
+            <div className="sys-head">
+              <span>character file</span>
+              <b>AV-01</b>
+            </div>
+            <div className="stat-list">
+              {stats.map((s) => (
+                <div className="stat-row" key={s.value}>
+                  <span className="chip-dot" style={{ background: s.dot }} />
+                  <span className="dim">{s.label}</span>
+                  <span>{s.value}</span>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
       </div>
 
-      {/* Reactive Badges */}
-      <div 
-        ref={badge1Ref}
-        className="glass-panel font-mono reactive-badge"
-        style={{
-          position: 'absolute',
-          top: '20%',
-          right: '15%',
-          padding: '0.75rem 1.25rem',
-          fontSize: '0.875rem',
-          color: 'var(--color-accent-secondary)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          transition: 'border-color 0.3s ease',
-          cursor: 'default'
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--color-accent-secondary)'}
-        onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--glass-border)'}
-      >
-        <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--color-accent-secondary)', boxShadow: '0 0 10px var(--color-accent-secondary)' }} />
-        1286 Pupil | Codeforces
-      </div>
-
-      <div 
-        ref={badge2Ref}
-        className="glass-panel font-mono reactive-badge"
-        style={{
-          position: 'absolute',
-          bottom: '25%',
-          right: '25%',
-          padding: '0.75rem 1.25rem',
-          fontSize: '0.875rem',
-          color: 'var(--color-accent)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          transition: 'border-color 0.3s ease',
-          cursor: 'default'
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--color-accent)'}
-        onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--glass-border)'}
-      >
-        <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--color-accent)', boxShadow: '0 0 10px var(--color-accent)' }} />
-        AWS Cloud Solutions Architect
-      </div>
-
-      <div 
-        ref={badge3Ref}
-        className="glass-panel font-mono reactive-badge"
-        style={{
-          position: 'absolute',
-          bottom: '15%',
-          left: '10%',
-          padding: '0.75rem 1.25rem',
-          fontSize: '0.875rem',
-          color: '#10B981', // Emerald green for contrast
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          transition: 'border-color 0.3s ease',
-          cursor: 'default'
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.borderColor = '#10B981'}
-        onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--glass-border)'}
-      >
-        <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', boxShadow: '0 0 10px #10B981' }} />
-        Salesforce Developer 1
-      </div>
-
-      <div 
-        ref={badge4Ref}
-        className="glass-panel font-mono reactive-badge"
-        style={{
-          position: 'absolute',
-          top: '12%',
-          left: '20%',
-          padding: '0.75rem 1.25rem',
-          fontSize: '0.875rem',
-          color: '#F59E0B', // Amber for security
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          transition: 'border-color 0.3s ease',
-          cursor: 'default'
-        }}
-        onMouseEnter={(e) => e.currentTarget.style.borderColor = '#F59E0B'}
-        onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--glass-border)'}
-      >
-        <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F59E0B', boxShadow: '0 0 10px #F59E0B' }} />
-        Certified LLM Security Professional
-      </div>
-      <style>{`
-        @media (max-width: 768px) {
-          .reactive-badge { display: none !important; }
-        }
-      `}</style>
+      <PixelSprite name="star" size={26} className="hero-sprite star-a" />
+      <PixelSprite name="star" size={18} className="hero-sprite star-b" />
     </section>
   );
 }
