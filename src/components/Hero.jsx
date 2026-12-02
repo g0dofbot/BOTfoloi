@@ -18,6 +18,7 @@ export default function Hero({ setIsBotOpen, onOpenProject }) {
   const clearTimer = useRef(0);
   const [hoverId, setHoverId] = useState(null);
   const [flipId, setFlipId] = useState(null);
+  const [resumeState, setResumeState] = useState('idle');
 
   // pointer position drives the spotlight and the scene's parallax
   const handlePointerMove = (event) => {
@@ -36,6 +37,29 @@ export default function Hero({ setIsBotOpen, onOpenProject }) {
       return;
     }
     clearTimer.current = window.setTimeout(() => setHoverId(null), 320);
+  };
+
+  // resume.pdf is uploaded later; probe it so the button never lands on a 404
+  const handleResume = async (event) => {
+    event.preventDefault();
+    setResumeState('checking');
+    try {
+      const res = await fetch('/resume.pdf', { method: 'HEAD', cache: 'no-store' });
+      const type = res.headers.get('content-type') || '';
+      if (res.ok && type.includes('pdf')) {
+        const link = document.createElement('a');
+        link.href = '/resume.pdf';
+        link.download = 'Abhinav-Vashishtha-Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setResumeState('idle');
+        return;
+      }
+    } catch {
+      // offline or blocked — fall through to the notice
+    }
+    setResumeState('missing');
   };
 
   const activeId = hoverId || flipId;
@@ -87,7 +111,13 @@ export default function Hero({ setIsBotOpen, onOpenProject }) {
             <a className="btn btn-primary" href="#projects">
               View Projects
             </a>
-            <a className="btn" href="/resume.pdf" download>
+            <a
+              className="btn"
+              href="/resume.pdf"
+              download
+              onClick={handleResume}
+              aria-busy={resumeState === 'checking'}
+            >
               Download Resume
             </a>
             <a className="btn" href="#contact">
@@ -97,6 +127,12 @@ export default function Hero({ setIsBotOpen, onOpenProject }) {
               Ask the bot
             </button>
           </div>
+
+          {resumeState === 'missing' && (
+            <p className="hero-note" role="status">
+              resume.pdf isn't uploaded yet — <a href="#contact">email me</a> and I'll send it over.
+            </p>
+          )}
         </div>
 
         <div className="hero-visual reveal" style={{ '--d': '300ms' }}>

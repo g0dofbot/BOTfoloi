@@ -701,6 +701,20 @@ img {
   gap: 0.75rem;
 }
 
+.hero-note {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hero-note a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 480px) {
   .hero {
     padding-bottom: 7rem;
